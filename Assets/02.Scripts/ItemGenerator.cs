@@ -6,19 +6,19 @@ public class ItemGenerator : MonoBehaviour
 {
     public GameObject applePrefab;
     public GameObject bombPrefab;
-    float span = 1f;
+    float span = 1.0f;   // 스폰되는 시간
     float delta = 0f;
-    public int ratio = 2;
-    float speed = -0.03f;
+    public int ratio = 2;  // 2는 20%를 나타냄.
+    float speed = -0.03f;  // 떨어지는 스피드값
 
-    public void SetParameter(float span, float speed, int radio)
+    public void SetParameter(float span, float speed, int ratio)
     {
         this.span = span;
         this.speed = speed;
         this.ratio = ratio;
     }
 
-    private void Update()
+    void Update()
     {
         delta += Time.deltaTime;
         if (delta > span)
@@ -31,13 +31,14 @@ public class ItemGenerator : MonoBehaviour
                 item = Instantiate(bombPrefab);
             }
             else
-            { 
+            {
                 item = Instantiate(applePrefab);
             }
-            
+
             int x = Random.Range(-1, 2);
             int z = Random.Range(-1, 2);
-            item.transform.position = new Vector3(x, 4, z);
+            item.transform.position = new Vector3(x,4,z);
         }
     }
+
 }

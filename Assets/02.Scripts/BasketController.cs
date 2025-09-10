@@ -5,14 +5,17 @@ using UnityEngine;
 public class BasketController : MonoBehaviour
 {
 
-    public AudioClip appleSE;
-    public AudioClip bombSE;
-    AudioSource aud;
+    public AudioClip appleSE;   // 사과 효과음
+    public AudioClip bombSE;    // 폭탄 효과음
+    AudioSource aud;   // 소리를 관리할 Audiosource 컴포넌트
+    public GameObject gameManager;
 
     private void Start()
     {
         aud = GetComponent<AudioSource>();
     }
+
+
     void Update()
     {
         if (Input.GetMouseButtonDown(0))
@@ -28,17 +31,19 @@ public class BasketController : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Apple"))
         {
             //Debug.Log("Tag : Apple");
             aud.PlayOneShot(appleSE);
+            gameManager.GetComponent<GameManager>().GetApple();
         }
         else
         {
             //Debug.Log("Tag : Bomb");
             aud.PlayOneShot(bombSE);
+            gameManager.GetComponent<GameManager>().GetBomb();
         }
         Destroy(other.gameObject);
     }
